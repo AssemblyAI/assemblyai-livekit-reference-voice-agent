@@ -60,7 +60,7 @@ Change one block at a time, run the tests, and have the user try it with `lk age
 - The STT's `vad_threshold` and Silero's `activation_threshold` are both `VAD_THRESHOLD`. Keep them equal.
 - `mode`, `voice_focus`, `voice_focus_threshold` and `domain` are fixed when the STT connects. `min_turn_silence`, `max_turn_silence`, `keyterms_prompt`, `prompt`, `language_codes` and `vad_threshold` can change mid-call with `stt.update_options(...)`.
 - TTS `language` takes a name (`spanish`) on the raw API; the plugin also accepts codes (`es`). Only the eleven featured `aai-*` voices speak all six TTS languages.
-- AssemblyAI docs: https://www.assemblyai.com/docs, with an index for agents at https://www.assemblyai.com/docs/llms.txt. LiveKit guide (written for Universal-3.6 Pro; the settings carry over, except that `interruption_delay` now defaults to 0 in every mode): https://www.assemblyai.com/docs/voice-agents/livekit-universal-3-6-pro
+- AssemblyAI docs: https://www.assemblyai.com/docs, with an index for agents at https://www.assemblyai.com/docs/llms.txt. STT 3.7 Realtime Agent with LiveKit: https://www.assemblyai.com/docs/voice-agents/livekit
 
 ## LiveKit documentation
 
