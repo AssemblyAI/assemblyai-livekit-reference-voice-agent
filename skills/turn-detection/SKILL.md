@@ -55,7 +55,7 @@ Keep the STT in a variable (`stt = assemblyai.STT(...)`, then `AgentSession(stt=
 ## Keep as they are
 
 - `endpointing={"min_delay": 0}` in `TurnHandlingOptions`. LiveKit's own delay would be added on top of the STT's.
-- To use LiveKit's turn detector model instead (`turn_detection=MultilingualModel()`), remove `mode=` so the plugin hands transcripts over immediately, and set `endpointing={"min_delay": 0.5, "max_delay": 3.0}`. See [AssemblyAI's LiveKit guide](https://www.assemblyai.com/docs/voice-agents/livekit-universal-3-6-pro).
+- To use LiveKit's turn detector model instead (`turn_detection=MultilingualModel()`), remove `mode=` so the plugin hands transcripts over immediately, and set `endpointing={"min_delay": 0.5, "max_delay": 3.0}`. See [AssemblyAI's LiveKit guide](https://www.assemblyai.com/docs/voice-agents/livekit).
 
 ## Check it
 
