@@ -8,8 +8,8 @@ description: Choose the agent's AssemblyAI text-to-speech voice, find and previe
 The agent speaks with AssemblyAI streaming TTS. The voice is set in `src/agent.py`:
 
 ```python
-TTS_VOICE = "37e65973-9d96-5aab-adcd-01bf56ab5af9"  # Kyla
-ASSISTANT_NAME = "Kyla"
+TTS_VOICE = "aai-montgomery"  # Montgomery
+ASSISTANT_NAME = "Montgomery"
 ...
 tts = assemblyai.TTS(voice=TTS_VOICE)
 ```
@@ -35,11 +35,22 @@ curl -s "https://tts.us.assemblyai.com/v1/voices?scope=public&language=english&l
 
 `language` is one of `english`, `spanish`, `german`, `french`, `italian`, `portuguese`. Results come 100 at a time; while `has_more` is true, add `&cursor=<next_cursor>` for the next page. Offer the user two or three voices that fit, with their descriptions.
 
-Eleven featured voices speak all six languages; every other library voice speaks only the language it was recorded in:
+There are twenty-three featured voices that speak in a conversational manner for voice agent use cases:
 
-| Voice | `TTS_VOICE` |
-|---|---|
-| Alba, Anna, Charles, Eve, George, Jane, Jean, Mary, Michael, Paul, Vera | `aai-alba`, `aai-anna`, `aai-charles`, `aai-eve`, `aai-george`, `aai-jane`, `aai-jean`, `aai-mary`, `aai-michael`, `aai-paul`, `aai-vera` |
+| Voice | `TTS_VOICE` | Voice | `TTS_VOICE` |
+|---|---|---|---|
+| Montgomery | `aai-montgomery` | Hipolito | `aai-hipolito` |
+| Selena | `aai-selena` | Horst Peter | `aai-horstpeter` |
+| Wallace | `aai-wallace` | Hoyt | `aai-hoyt` |
+| Charlotte | `aai-charlotte` | Irwin | `aai-irwin` |
+| Arno | `aai-arno` | Jose Adrian | `aai-joseadrian` |
+| Antonio Luis | `aai-antonioluis` | Kendra | `aai-kendra` |
+| Arvid | `aai-arvid` | Lawanda | `aai-lawanda` |
+| Brayden | `aai-brayden` | Leonce | `aai-leonce` |
+| Darla | `aai-darla` | Malvina | `aai-malvina` |
+| Ernest | `aai-ernest` | Nancy | `aai-nancy` |
+| Gregorio | `aai-gregorio` | Peter | `aai-peter` |
+| Gunther | `aai-gunther` | | |
 
 ## Let the user hear them
 

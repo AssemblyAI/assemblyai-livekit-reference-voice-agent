@@ -44,10 +44,10 @@ AGENT_NAME = "assistant"
 # --- Voice: skills/tts-voice ---
 
 # A voice id from https://www.assemblyai.com/docs/tts/voices, or one of your cloned voices
-TTS_VOICE = "37e65973-9d96-5aab-adcd-01bf56ab5af9"  # Kyla
+TTS_VOICE = "aai-montgomery"  # Montgomery
 
 # The agent introduces itself by the voice's name; if you change one, change the other
-ASSISTANT_NAME = "Kyla"
+ASSISTANT_NAME = "Montgomery"
 
 # --- Speech-to-text ---
 
