@@ -34,7 +34,7 @@ AssemblyAI TTS speaks English, Spanish, German, French, Italian and Portuguese:
 tts = assemblyai.TTS(voice=TTS_VOICE, language="es")  # "es" or "spanish"
 ```
 
-The voice must speak the language. The eleven featured voices (`aai-jane`, `aai-michael` and the rest) speak all six; every other library voice, and every cloned voice, speaks only the language it was recorded in. The default voice, Kyla, speaks only English, so change `TTS_VOICE` too. To find voices recorded in a language, see the [tts-voice skill](../tts-voice/SKILL.md) (`&language=spanish`).
+The voice must speak the language. There are twenty-three featured voices (`aai-montgomery`, `aai-selena` and the rest). Every other library voice, and every cloned voice, speaks only the language it was recorded in. The default voice, Montgomery, is a featured voice and you can keep `TTS_VOICE`. If you have switched to an English-only voice, change `TTS_VOICE` to one that speaks the language. To find voices recorded in a language, see the [tts-voice skill](../tts-voice/SKILL.md) (`&language=spanish`).
 
 With a single-language library or cloned voice, leave `language` out: the voice's own language is used.
 
