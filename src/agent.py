@@ -85,14 +85,6 @@ class Assistant(Agent):
         return f"It's {hour}:{now:%M} {meridiem} on {now:%A, %B} {now.day} in {timezone}."
 
 
-def llm_gateway(model: str = LLM_MODEL) -> openai.LLM:
-    """An LLM served by AssemblyAI's LLM Gateway, through its OpenAI-compatible API."""
-    api_key = os.getenv("ASSEMBLYAI_API_KEY")
-    if not api_key:
-        raise ValueError("Set ASSEMBLYAI_API_KEY in .env.local or the environment")
-    return openai.LLM(model=model, base_url=LLM_GATEWAY_URL, api_key=api_key)
-
-
 server = AgentServer()
 
 
@@ -122,7 +114,12 @@ async def entrypoint(ctx: JobContext) -> None:
             # language_codes=["en", "es"],  # expected languages: skills/languages
             # domain="medical-v1",          # medical vocabulary: skills/medical-mode
         ),
-        llm=llm_gateway(),
+        # The LLM Gateway is OpenAI-compatible, so it uses LiveKit's OpenAI plugin
+        llm=openai.LLM(
+            model=LLM_MODEL,
+            base_url=LLM_GATEWAY_URL,
+            api_key=os.environ["ASSEMBLYAI_API_KEY"],
+        ),
         tts=tts,
         vad=ctx.proc.userdata["vad"],
         turn_handling=TurnHandlingOptions(

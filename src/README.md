@@ -23,7 +23,7 @@ Run it from the repo root with `lk agent console`. Here's why each default is wh
 
 ## The LLM and tools
 
-- **The LLM Gateway is used through the OpenAI plugin.** `llm_gateway()` is `openai.LLM` with the Gateway's URL and your AssemblyAI key.
+- **The LLM Gateway is used through the OpenAI plugin**, with the Gateway's URL and your AssemblyAI key. No separate plugin needed.
 - **Tools are methods** decorated with `@function_tool`, whose docstrings are what the LLM sees. `get_current_time` is the example; a `ToolError` tells the LLM how to recover.
 - **The agent can hang up** with LiveKit's `EndCallTool`, after saying goodbye.
 - **A cough doesn't cut the agent off.** With `resume_false_interruption`, a noise pauses the reply, which carries on if no words follow.
