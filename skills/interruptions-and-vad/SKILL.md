@@ -5,13 +5,13 @@ description: Tune what counts as speech (the VAD threshold, shared by STT 3.7 Re
 
 # Interruptions and VAD
 
-Two things decide when the user is speaking: STT 3.7 Realtime Agent's own voice activity detection (`vad_threshold`) and Silero's in LiveKit (`activation_threshold`), which makes interruptions fast. They should agree, so both come from one setting in `src/agent.py`:
+Two things decide when the user is speaking: STT 3.7 Realtime Agent's own voice activity detection (`vad_threshold`, `0.2` by default) and Silero's in LiveKit (`activation_threshold`, `0.5` by default), which makes interruptions fast. They should agree, so `src/agent.py` sets Silero to the STT's `0.2`:
 
 ```python
-VAD_THRESHOLD = 0.2  # used for assemblyai.STT(vad_threshold=...) and silero.VAD.load(activation_threshold=...)
+silero.VAD.load(activation_threshold=0.2)
 ```
 
-`0.2` is STT 3.7 Realtime Agent's default in every mode. Always change the two together: if they differ, one hears speech the other doesn't, and interruptions lag.
+To change the threshold, set both to the same value: `activation_threshold` on Silero and `vad_threshold=` on `assemblyai.STT(...)`. If they differ, one hears speech the other doesn't, and interruptions lag.
 
 ## Ask
 
@@ -24,8 +24,8 @@ VAD_THRESHOLD = 0.2  # used for assemblyai.STT(vad_threshold=...) and silero.VAD
 | Situation | What to do |
 |---|---|
 | Quiet room, headset or phone | Keep `0.2`. |
-| Background noise or chatter makes the agent stop mid-reply, or hear words nobody said | Turn on the [voice-focus skill](../voice-focus/SKILL.md) first. If it still happens, raise `VAD_THRESHOLD` to `0.3`, then `0.4`. |
-| Quiet or distant speakers aren't heard | Lower `VAD_THRESHOLD` to `0.15`. |
+| Background noise or chatter makes the agent stop mid-reply, or hear words nobody said | Turn on the [voice-focus skill](../voice-focus/SKILL.md) first. If it still happens, raise the threshold to `0.3`, then `0.4`. |
+| Quiet or distant speakers aren't heard | Lower the threshold to `0.15`. |
 | Coughs or "uh-huh"s cut the agent off | Keep `resume_false_interruption` on (it is), and raise `min_duration` (below). |
 | Interruptions feel slow | Lower `min_duration` (below). The STT's `interruption_delay` is already `0`. |
 

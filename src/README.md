@@ -18,7 +18,7 @@ Run it from the repo root with `lk agent console`. Here's why each default is wh
 
 - **STT 3.7 Realtime Agent decides when the user is done** (`turn_detection="stt"`), from the words as well as the silence, and `endpointing={"min_delay": 0}` stops LiveKit adding its own wait on top. `mode="balanced"` ends a turn after at most 1.28 seconds of silence.
 - **The STT knows what the agent just asked.** The plugin passes each reply to STT 3.7 Realtime Agent as context, so after "What's your email?" it expects an email. That needs no code.
-- **One speech threshold.** `VAD_THRESHOLD` (0.2, STT 3.7 Realtime Agent's default) is used by both the STT and Silero, which handles interruptions, so the two agree on what counts as speech.
+- **One speech threshold.** Silero, which handles interruptions, is set to `0.2`, the STT's default, so the two agree on what counts as speech.
 - **The agent's name is a key term**, so it's spelled right when users say it.
 
 ## The LLM and tools

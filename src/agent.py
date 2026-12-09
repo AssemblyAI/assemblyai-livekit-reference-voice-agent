@@ -31,7 +31,6 @@ TTS_VOICE = "aai-montgomery"  # skills/tts-voice
 TTS_MODEL = "assemblyai-tts-1-1"  # the plugin defaults to the older assemblyai-tts-1
 
 STT_MODE = "balanced"  # min_latency, balanced or max_accuracy: skills/turn-detection
-VAD_THRESHOLD = 0.2  # shared by the STT and Silero: skills/interruptions-and-vad
 
 LLM_MODEL = "gemma-4-31b"  # skills/llm-model
 LLM_GATEWAY_URL = "https://llm-gateway.assemblyai.com/v1"
@@ -98,7 +97,9 @@ server = AgentServer()
 
 
 def prewarm(proc: JobProcess) -> None:
-    proc.userdata["vad"] = silero.VAD.load(activation_threshold=VAD_THRESHOLD)
+    # Silero spots interruptions. Its default threshold is 0.5, so match the STT's 0.2, or
+    # the two disagree on what counts as speech: skills/interruptions-and-vad
+    proc.userdata["vad"] = silero.VAD.load(activation_threshold=0.2)
 
 
 server.setup_fnc = prewarm
@@ -114,7 +115,6 @@ async def entrypoint(ctx: JobContext) -> None:
         stt=assemblyai.STT(
             model="assemblyai-stt-3-7-realtime-agent",
             mode=STT_MODE,
-            vad_threshold=VAD_THRESHOLD,
             # More building blocks, off by default. Each skill says when to use it.
             # keyterms_prompt=["..."],      # names and jargon: skills/keyterms-and-prompt
             # voice_focus="near-field",     # background noise: skills/voice-focus
