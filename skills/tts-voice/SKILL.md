@@ -8,8 +8,7 @@ description: Choose the agent's AssemblyAI text-to-speech voice, find and previe
 The agent speaks with AssemblyAI streaming TTS on AssemblyAI-TTS-1.1. The voice and model are set in `src/agent.py`:
 
 ```python
-TTS_VOICE = "aai-montgomery"  # Montgomery
-ASSISTANT_NAME = "Montgomery"
+TTS_VOICE = "aai-montgomery"  # skills/tts-voice
 TTS_MODEL = "assemblyai-tts-1-1"
 ...
 tts = assemblyai.TTS(voice=TTS_VOICE, model=TTS_MODEL)
@@ -17,7 +16,7 @@ tts = assemblyai.TTS(voice=TTS_VOICE, model=TTS_MODEL)
 
 Keep `model=TTS_MODEL`. The LiveKit plugin sends `assemblyai-tts-1` when `model` is left out, and that older model speaks only six languages and none of the voices recorded in the other 19.
 
-`ASSISTANT_NAME` is used in the greeting, the instructions and the STT's key terms. When the voice changes, change the name to the voice's name, unless the user wants the agent called something else.
+The agent introduces itself as Montgomery in `GREETING` and `INSTRUCTIONS`. When the voice changes, change the name there too, unless the user wants the agent called something else.
 
 ## Ask
 
@@ -70,7 +69,7 @@ curl -sS --fail-with-body https://tts.us.assemblyai.com/v1/speech \
 
 ## Set it
 
-Set `TTS_VOICE` to the voice's `id` (prefer ids to slugs: slugs can change) and `ASSISTANT_NAME` to its name. Run `lk agent console` and let the user hear the greeting.
+Set `TTS_VOICE` to the voice's `id` (prefer ids to slugs: slugs can change) and the name in `GREETING` and `INSTRUCTIONS` to its name. Run `lk agent console` and let the user hear the greeting.
 
 ## A cloned voice
 

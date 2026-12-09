@@ -9,7 +9,7 @@ Every model setting is a building block with a skill in `skills/` that says when
 | Ask | The answer decides | Skill |
 |---|---|---|
 | What is the agent for? What should it do or look up, and in which systems? | `INSTRUCTIONS`, `GREETING`, tools | `add-a-tool` |
-| What should it sound like: gender, age, accent, energy? A brand voice to clone? | `TTS_VOICE`, `ASSISTANT_NAME` | `tts-voice` |
+| What should it sound like: gender, age, accent, energy? A brand voice to clone? | `TTS_VOICE`, the name in `GREETING` and `INSTRUCTIONS` | `tts-voice` |
 | Which languages will users speak, and which should it reply in? | `language_codes`, TTS `language`, the voice | `languages` |
 | Where will users be, and on what device? (quiet room, car, street, call center, kiosk; phone, headset, laptop, speakerphone) | `voice_focus`, `VAD_THRESHOLD`, interruption settings | `voice-focus`, `interruptions-and-vad` |
 | What will users say: short answers, or long explanations, numbers, emails and addresses? Do they pause to think? | `STT_MODE`, `min_turn_silence`, `max_turn_silence` | `turn-detection` |
