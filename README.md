@@ -15,6 +15,18 @@
 | **Brain** | [AssemblyAI LLM Gateway](https://www.assemblyai.com/docs/llm-gateway/quickstart) | 50+ models from Google, OpenAI, Anthropic and more, Gemma 4 31B by default |
 | **Voice** | [AssemblyAI TTS 1.1](https://www.assemblyai.com/docs/tts/getting-started/select-the-model) | 4,000+ voices in 25 languages, or your own cloned voice |
 
+## What it costs
+
+About **$0.90 per hour of conversation**, or 1.5¢ a minute, all on one AssemblyAI bill:
+
+| | Price | Per hour of conversation |
+|---|---|---|
+| AssemblyAI STT 3.7 Realtime Agent | $0.45 per hour | $0.45 |
+| AssemblyAI TTS 1.1 | $15 per 1M characters | ~$0.38 |
+| Gemma 4 31B on the LLM Gateway | $0.14 / $0.40 per 1M input / output tokens | ~$0.07 |
+
+Assumes the agent speaks half the time at a normal pace (about 25,000 characters an hour) and replies every 15 seconds with about 2,000 tokens of context. See [pricing](https://www.assemblyai.com/pricing).
+
 ## Get started
 
 You need [uv](https://docs.astral.sh/uv/getting-started/installation/), the [LiveKit CLI](https://docs.livekit.io/intro/basics/cli/) and an [AssemblyAI API key](https://www.assemblyai.com/dashboard/api-keys).
