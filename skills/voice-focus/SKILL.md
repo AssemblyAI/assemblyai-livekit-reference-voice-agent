@@ -38,7 +38,7 @@ Don't also clean the audio before it reaches the STT, for example with LiveKit's
 
 ## With it
 
-If noise still interrupts the agent with Voice Focus on, raise the VAD threshold: see the [interruptions-and-vad skill](../interruptions-and-vad/SKILL.md).
+If noise still interrupts the agent with Voice Focus on, raise `vad_threshold`: see the [interruptions-and-vad skill](../interruptions-and-vad/SKILL.md).
 
 ## Check it
 

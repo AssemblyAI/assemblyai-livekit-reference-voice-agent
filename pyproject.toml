@@ -10,7 +10,6 @@ dependencies = [
     # 1.8.12 adds assemblyai-stt-3-7-realtime-agent
     "livekit-plugins-assemblyai~=1.8,>=1.8.12",
     "livekit-plugins-openai~=1.8,>=1.8.12",
-    "livekit-plugins-silero~=1.8,>=1.8.12",
     "python-dotenv",
     # Time zone data for get_current_time, which slim container images leave out
     "tzdata",

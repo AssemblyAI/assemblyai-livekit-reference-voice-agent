@@ -13,14 +13,13 @@ from livekit.agents import (
     AgentServer,
     AgentSession,
     JobContext,
-    JobProcess,
     ToolError,
     TurnHandlingOptions,
     cli,
     function_tool,
 )
 from livekit.agents.beta.tools import EndCallTool
-from livekit.plugins import assemblyai, openai, silero
+from livekit.plugins import assemblyai, openai
 
 load_dotenv(Path(__file__).parents[1] / ".env.local")
 
@@ -88,15 +87,6 @@ class Assistant(Agent):
 server = AgentServer()
 
 
-def prewarm(proc: JobProcess) -> None:
-    # Silero spots interruptions. Its default threshold is 0.5, so match the STT's 0.2, or
-    # the two disagree on what counts as speech: skills/interruptions-and-vad
-    proc.userdata["vad"] = silero.VAD.load(activation_threshold=0.2)
-
-
-server.setup_fnc = prewarm
-
-
 @server.rtc_session(agent_name=AGENT_NAME)
 async def entrypoint(ctx: JobContext) -> None:
     tts = assemblyai.TTS(voice=TTS_VOICE, model=TTS_MODEL)
@@ -121,7 +111,8 @@ async def entrypoint(ctx: JobContext) -> None:
             api_key=os.environ["ASSEMBLYAI_API_KEY"],
         ),
         tts=tts,
-        vad=ctx.proc.userdata["vad"],
+        # No local VAD: the STT's own speech detection handles interruptions
+        vad=None,
         turn_handling=TurnHandlingOptions(
             # STT 3.7 Realtime Agent decides when the user has finished speaking...
             turn_detection="stt",
