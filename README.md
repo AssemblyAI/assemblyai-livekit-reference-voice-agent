@@ -17,15 +17,16 @@
 
 ## What it costs
 
-About **$0.90 per hour of conversation**, or 1.5¢ a minute, all on one AssemblyAI bill:
+About **1.5¢ per minute** of conversation, on one AssemblyAI bill:
 
-| | Price | Per hour of conversation |
-|---|---|---|
-| AssemblyAI STT 3.7 Realtime Agent | $0.45 per hour | $0.45 |
-| AssemblyAI TTS 1.1 | $15 per 1M characters | ~$0.38 |
-| Gemma 4 31B on the LLM Gateway | $0.14 / $0.40 per 1M input / output tokens | ~$0.07 |
+| | Per minute |
+|---|---|
+| AssemblyAI STT 3.7 Realtime Agent | 0.75¢ |
+| AssemblyAI TTS 1.1 | ~0.63¢ |
+| Gemma 4 31B on the AssemblyAI LLM Gateway | ~0.12¢ |
+| **Total** | **~1.5¢** |
 
-Assumes the agent speaks half the time at a normal pace (about 25,000 characters an hour) and replies every 15 seconds with about 2,000 tokens of context. See [pricing](https://www.assemblyai.com/pricing).
+Assumes the agent speaks half the time and replies every 15 seconds. See [pricing](https://www.assemblyai.com/pricing).
 
 ## Get started
 
