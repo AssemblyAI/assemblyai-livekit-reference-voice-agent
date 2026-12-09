@@ -9,11 +9,11 @@
 
 <p align="center">A production-ready voice agent starter where speech-to-text, the LLM and text-to-speech all run on AssemblyAI, with one API key.</p>
 
-| | AssemblyAI model |
-|---|---|
-| **Ears** | [STT 3.7 Realtime Agent](https://www.assemblyai.com/docs/voice-agents/livekit): fast transcription and turn detection that won't cut users off mid-number |
-| **Brain** | [LLM Gateway](https://www.assemblyai.com/docs/llm-gateway/quickstart): 50+ models from Google, OpenAI, Anthropic and more |
-| **Voice** | [AssemblyAI-TTS-1.1](https://www.assemblyai.com/docs/tts/getting-started/select-the-model): 4,000+ voices in 25 languages, or your own cloned voice |
+| | Model | |
+|---|---|---|
+| **Ears** | [AssemblyAI STT 3.7 Realtime Agent](https://www.assemblyai.com/docs/voice-agents/livekit) | Fast transcription and turn detection that won't cut users off mid-number |
+| **Brain** | [AssemblyAI LLM Gateway](https://www.assemblyai.com/docs/llm-gateway/quickstart) | 50+ models from Google, OpenAI, Anthropic and more, Gemma 4 31B by default |
+| **Voice** | [AssemblyAI TTS 1.1](https://www.assemblyai.com/docs/tts/getting-started/select-the-model) | 4,000+ voices in 25 languages, or your own cloned voice |
 
 ## Get started
 
