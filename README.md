@@ -4,7 +4,7 @@ A voice agent template for [LiveKit Agents](https://github.com/livekit/agents) w
 
 | | AssemblyAI model | |
 |---|---|---|
-| **Voice** | [Streaming text-to-speech](https://www.assemblyai.com/docs/tts/getting-started/quickstart) | 4,000+ voices in six languages, or your own cloned voice. Word timings mean an interrupted reply is remembered only up to the words the user heard. |
+| **Voice** | [AssemblyAI-TTS-1.1](https://www.assemblyai.com/docs/tts/getting-started/select-the-model) streaming text-to-speech | 4,000+ voices in 25 languages, or your own cloned voice. Word timings mean an interrupted reply is remembered only up to the words the user heard. |
 | **Ears** | [STT 3.7 Realtime Agent](https://www.assemblyai.com/docs/streaming/select-the-speech-model) | Streaming speech-to-text that also decides when the user has finished talking, and holds the turn open while they read out a number or an email. |
 | **Brain** | [LLM Gateway](https://www.assemblyai.com/docs/llm-gateway/quickstart) | 50 models from Google, OpenAI, Anthropic and others, with tool calling, behind one OpenAI-compatible API. |
 
@@ -39,7 +39,7 @@ Wear headphones so the agent doesn't hear itself, or add `--text` to type. Ask w
 export ASSEMBLYAI_API_KEY=<your key>
 curl -sS https://tts.us.assemblyai.com/v1/speech \
   -H "Authorization: $ASSEMBLYAI_API_KEY" -H "Content-Type: application/json" \
-  -d '{"text": "Hi, I am Montgomery. How can I help?", "voice_id": "aai-montgomery", "container": "wav"}' \
+  -d '{"text": "Hi, I am Montgomery. How can I help?", "voice_id": "aai-montgomery", "model_id": "assemblyai-tts-1-1", "container": "wav"}' \
   -o voice.wav && afplay voice.wav
 ```
 

@@ -49,6 +49,10 @@ TTS_VOICE = "aai-montgomery"  # Montgomery
 # The agent introduces itself by the voice's name; if you change one, change the other
 ASSISTANT_NAME = "Montgomery"
 
+# AssemblyAI-TTS-1.1 speaks 25 languages. The plugin sends assemblyai-tts-1 unless told
+# otherwise, so name the model here.
+TTS_MODEL = "assemblyai-tts-1-1"
+
 # --- Speech-to-text ---
 
 # How quickly a turn ends versus how accurate the transcript is: "min_latency", "balanced"
@@ -140,7 +144,7 @@ server.setup_fnc = prewarm
 async def entrypoint(ctx: JobContext) -> None:
     ctx.log_context_fields = {"room": ctx.room.name}
 
-    tts = assemblyai.TTS(voice=TTS_VOICE)
+    tts = assemblyai.TTS(voice=TTS_VOICE, model=TTS_MODEL)
     # Open the TTS connection now, so the greeting doesn't wait on the handshake
     tts.prewarm()
 
