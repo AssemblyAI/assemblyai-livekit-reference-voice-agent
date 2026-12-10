@@ -1,17 +1,17 @@
 ---
 name: interruptions-and-vad
-description: Tune what counts as speech (the VAD threshold, shared by STT 3.7 Realtime Agent and Silero) and how the agent handles being interrupted (barge-in). Use when setting up an agent for a noisy or quiet environment, when background noise, TV, other people or echo make the agent stop talking or hear things, when quiet speakers aren't heard, when interruptions feel slow or too eager, or when some messages must not be interrupted.
+description: Tune what counts as speech (STT 3.7 Realtime Agent's VAD threshold) and how the agent handles being interrupted (barge-in). Use when setting up an agent for a noisy or quiet environment, when background noise, TV, other people or echo make the agent stop talking or hear things, when quiet speakers aren't heard, when interruptions feel slow or too eager, or when some messages must not be interrupted.
 ---
 
 # Interruptions and VAD
 
-Two things decide when the user is speaking: STT 3.7 Realtime Agent's own voice activity detection (`vad_threshold`) and Silero's in LiveKit (`activation_threshold`), which makes interruptions fast. They should agree, so both come from one setting in `src/agent.py`:
+STT 3.7 Realtime Agent decides when the user is speaking, and its speech detection drives interruptions too: the agent runs with `vad=None`, so there's no local VAD to keep in step. Its `SpeechStarted` only fires once there are real words, so background noise alone doesn't cut the agent off.
+
+The threshold for what counts as speech is the STT's `vad_threshold`, `0.2` by default. To change it, add it to `assemblyai.STT(...)` in `src/agent.py`:
 
 ```python
-VAD_THRESHOLD = 0.2  # used for assemblyai.STT(vad_threshold=...) and silero.VAD.load(activation_threshold=...)
+assemblyai.STT(..., vad_threshold=0.3)
 ```
-
-`0.2` is STT 3.7 Realtime Agent's default in every mode. Always change the two together: if they differ, one hears speech the other doesn't, and interruptions lag.
 
 ## Ask
 
@@ -24,12 +24,24 @@ VAD_THRESHOLD = 0.2  # used for assemblyai.STT(vad_threshold=...) and silero.VAD
 | Situation | What to do |
 |---|---|
 | Quiet room, headset or phone | Keep `0.2`. |
-| Background noise or chatter makes the agent stop mid-reply, or hear words nobody said | Turn on the [voice-focus skill](../voice-focus/SKILL.md) first. If it still happens, raise `VAD_THRESHOLD` to `0.3`, then `0.4`. |
-| Quiet or distant speakers aren't heard | Lower `VAD_THRESHOLD` to `0.15`. |
+| Background noise or chatter makes the agent stop mid-reply, or hear words nobody said | Turn on the [voice-focus skill](../voice-focus/SKILL.md) first. If it still happens, raise `vad_threshold` to `0.3`, then `0.4`. |
+| Quiet or distant speakers aren't heard | Lower `vad_threshold` to `0.15`. |
 | Coughs or "uh-huh"s cut the agent off | Keep `resume_false_interruption` on (it is), and raise `min_duration` (below). |
-| Interruptions feel slow | Lower `min_duration` (below). The STT's `interruption_delay` is already `0`. |
+| Interruptions feel slow | Lower `min_duration` (below), or add Silero (below). The STT's `interruption_delay` is already `0`. |
 
 Higher thresholds miss soft speech; lower ones react to noise. Move in steps of about 0.1 and test with real audio from the target environment.
+
+## Faster barge-in with Silero
+
+LiveKit's Silero VAD runs locally and can spot the start of speech a little sooner than the STT's `SpeechStarted`, at the cost of reacting to noise. Only add it if interruptions feel slow:
+
+```python
+from livekit.plugins import silero  # uv add livekit-plugins-silero
+
+vad=silero.VAD.load(activation_threshold=0.2),  # in place of vad=None
+```
+
+Silero defaults to `0.5`; set `activation_threshold` equal to the STT's `vad_threshold`, or the two disagree on what counts as speech.
 
 ## Interruption settings
 

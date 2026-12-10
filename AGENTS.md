@@ -9,9 +9,9 @@ Every model setting is a building block with a skill in `skills/` that says when
 | Ask | The answer decides | Skill |
 |---|---|---|
 | What is the agent for? What should it do or look up, and in which systems? | `INSTRUCTIONS`, `GREETING`, tools | `add-a-tool` |
-| What should it sound like: gender, age, accent, energy? A brand voice to clone? | `TTS_VOICE`, `ASSISTANT_NAME` | `tts-voice` |
+| What should it sound like: gender, age, accent, energy? A brand voice to clone? | `TTS_VOICE`, the name in `GREETING` and `INSTRUCTIONS` | `tts-voice` |
 | Which languages will users speak, and which should it reply in? | `language_codes`, TTS `language`, the voice | `languages` |
-| Where will users be, and on what device? (quiet room, car, street, call center, kiosk; phone, headset, laptop, speakerphone) | `voice_focus`, `VAD_THRESHOLD`, interruption settings | `voice-focus`, `interruptions-and-vad` |
+| Where will users be, and on what device? (quiet room, car, street, call center, kiosk; phone, headset, laptop, speakerphone) | `voice_focus`, the speech threshold, interruption settings | `voice-focus`, `interruptions-and-vad` |
 | What will users say: short answers, or long explanations, numbers, emails and addresses? Do they pause to think? | `STT_MODE`, `min_turn_silence`, `max_turn_silence` | `turn-detection` |
 | Which matters more: replying fast, or never cutting the user off? | `STT_MODE`, `LLM_MODEL` | `turn-detection`, `llm-model` |
 | What names, products or jargon will come up? | `keyterms_prompt`, `prompt` | `keyterms-and-prompt` |
@@ -25,10 +25,10 @@ Every model setting is a building block with a skill in `skills/` that says when
 |---|---|
 | Phone support or booking line | `voice_focus="near-field"`; `STT_MODE="balanced"`; key terms for the business's names; a fast LLM |
 | Agent that collects IDs, emails or addresses | `STT_MODE="balanced"` with a longer `max_turn_silence` (2000–3000) while waiting for them; read them back in `INSTRUCTIONS` |
-| Kiosk, drive-thru, in-car or smart speaker | `voice_focus="far-field"`; `VAD_THRESHOLD` 0.3; `min_duration` 0.8 |
+| Kiosk, drive-thru, in-car or smart speaker | `voice_focus="far-field"`; `vad_threshold` 0.3; `min_duration` 0.8 |
 | Quick-fire assistant (quizzes, menus, short commands) | `STT_MODE="min_latency"`; the fastest LLM |
 | Healthcare intake | `domain="medical-v1"`; key terms for staff and the practice; `STT_MODE="balanced"` or `"max_accuracy"`; a BAA |
-| Language tutor or bilingual line | `language_codes` for the languages; a featured voice; a reply-language rule in `INSTRUCTIONS` |
+| Language tutor or bilingual line | `language_codes` for the languages; a voice recorded in the main language; a reply-language rule in `INSTRUCTIONS` |
 
 Change one block at a time, run the tests, and have the user try it with `lk agent console`.
 
@@ -57,9 +57,10 @@ Change one block at a time, run the tests, and have the user try it with `lk age
 
 - The LLM Gateway is OpenAI-compatible: `openai.LLM(base_url="https://llm-gateway.assemblyai.com/v1", api_key=ASSEMBLYAI_API_KEY)`. Model IDs have no provider prefix (`gemma-4-31b`). The EU Gateway serves a subset, and not `gemma-4-31b`.
 - Turn detection is STT 3.7 Realtime Agent's own (`turn_detection="stt"`), so LiveKit's `endpointing.min_delay` stays `0`. Tune turn-taking with the STT's `mode`, `min_turn_silence` and `max_turn_silence`. Without `mode`, the plugin defaults both to 100 ms, which is too eager for STT turn detection.
-- The STT's `vad_threshold` and Silero's `activation_threshold` are both `VAD_THRESHOLD`. Keep them equal.
+- There's no local VAD (`vad=None`): the STT's speech detection drives interruptions, tuned with its `vad_threshold` (default `0.2`). The interruptions-and-vad skill says when to add Silero for faster barge-in.
 - `mode`, `voice_focus`, `voice_focus_threshold` and `domain` are fixed when the STT connects. `min_turn_silence`, `max_turn_silence`, `keyterms_prompt`, `prompt`, `language_codes` and `vad_threshold` can change mid-call with `stt.update_options(...)`.
-- TTS `language` takes a name (`spanish`) on the raw API; the plugin also accepts codes (`es`). Only the eleven featured `aai-*` voices speak all six TTS languages.
+- The TTS runs on AssemblyAI-TTS-1.1 (`TTS_MODEL = "assemblyai-tts-1-1"`), which speaks 25 languages. Keep `model=TTS_MODEL` on `assemblyai.TTS`: the plugin defaults to the older `assemblyai-tts-1`, which speaks six.
+- TTS `language` takes a name (`spanish`) on the raw API; the plugin also accepts codes (`es`). Every voice speaks every language, best in the one it was recorded in.
 - AssemblyAI docs: https://www.assemblyai.com/docs, with an index for agents at https://www.assemblyai.com/docs/llms.txt. STT 3.7 Realtime Agent with LiveKit: https://www.assemblyai.com/docs/voice-agents/livekit
 
 ## LiveKit documentation

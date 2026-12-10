@@ -8,7 +8,7 @@ description: Help STT 3.7 Realtime Agent spell names, brands, products and jargo
 STT 3.7 Realtime Agent is accurate out of the box, so start with neither and add them only for words it gets wrong, or will plainly need (the agent's own name, the company, its products). Both go on `assemblyai.STT(...)` in `src/agent.py`:
 
 ```python
-STT_KEYTERMS = [ASSISTANT_NAME, "Northwind Bank", "FlexSaver", "Dr. Okafor"]
+STT_KEYTERMS = ["Montgomery", "Northwind Bank", "FlexSaver", "Dr. Okafor"]
 ...
 assemblyai.STT(
     ...,

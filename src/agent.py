@@ -1,19 +1,7 @@
-"""A voice agent starter where every model is AssemblyAI's, on one API key.
-
-- Text-to-speech: AssemblyAI streaming TTS, with word-level timings
-- Speech-to-text: STT 3.7 Realtime Agent streaming, which also decides when the user has finished
-  their turn
-- LLM: LLM Gateway, an OpenAI-compatible API for models from Google, OpenAI, Anthropic and more
-
-Each setting below names the skill in skills/ that explains when and how to change it.
-
-    uv run src/agent.py console   # talk to the agent in your terminal
-    uv run src/agent.py dev       # connect it to LiveKit Cloud, for a web or phone frontend
-"""
+"""A voice agent on AssemblyAI STT, LLM Gateway and TTS. Each setting names its skill in skills/."""
 
 from __future__ import annotations
 
-import logging
 import os
 from datetime import datetime
 from pathlib import Path
@@ -25,53 +13,31 @@ from livekit.agents import (
     AgentServer,
     AgentSession,
     JobContext,
-    JobProcess,
     ToolError,
     TurnHandlingOptions,
     cli,
     function_tool,
 )
 from livekit.agents.beta.tools import EndCallTool
-from livekit.plugins import assemblyai, openai, silero
+from livekit.plugins import assemblyai, openai
 
 load_dotenv(Path(__file__).parents[1] / ".env.local")
 
-logger = logging.getLogger("agent")
 
-# Frontends, phone numbers and the Agent Console ask LiveKit for the agent by this name
-AGENT_NAME = "assistant"
+AGENT_NAME = "assistant"  # how frontends and phone numbers find the agent
 
-# --- Voice: skills/tts-voice ---
+TTS_VOICE = "aai-montgomery"  # skills/tts-voice
+TTS_MODEL = "assemblyai-tts-1-1"  # the plugin defaults to the older assemblyai-tts-1
 
-# A voice id from https://www.assemblyai.com/docs/tts/voices, or one of your cloned voices
-TTS_VOICE = "aai-montgomery"  # Montgomery
+STT_MODE = "balanced"  # min_latency, balanced or max_accuracy: skills/turn-detection
 
-# The agent introduces itself by the voice's name; if you change one, change the other
-ASSISTANT_NAME = "Montgomery"
-
-# --- Speech-to-text ---
-
-# How quickly a turn ends versus how accurate the transcript is: "min_latency", "balanced"
-# or "max_accuracy". See skills/turn-detection.
-STT_MODE = "balanced"
-
-# How loud speech must be to count, for transcription and for interrupting the agent. The
-# STT and Silero use the same value. See skills/interruptions-and-vad.
-VAD_THRESHOLD = 0.2
-
-# Names and terms the STT should spell right. See skills/keyterms-and-prompt.
-STT_KEYTERMS = [ASSISTANT_NAME]
-
-# --- LLM: skills/llm-model ---
-
-# Any model from https://llm-gateway.assemblyai.com/v1/models that supports tools
-LLM_MODEL = "gemma-4-31b"
+LLM_MODEL = "gemma-4-31b"  # skills/llm-model
 LLM_GATEWAY_URL = "https://llm-gateway.assemblyai.com/v1"
 
-GREETING = f"Hi, I'm {ASSISTANT_NAME}. How can I help?"
+GREETING = "Hi, I'm Montgomery. How can I help?"
 
 INSTRUCTIONS = """\
-You are {name}, a friendly voice assistant. You're talking with someone live, and everything \
+You are Montgomery, a friendly voice assistant. You're talking with someone live, and everything \
 you write is spoken aloud by a text-to-speech voice.
 
 What you do: chat about anything and answer questions, and tell the time anywhere in the \
@@ -91,7 +57,7 @@ say a short goodbye and call end_call."""
 class Assistant(Agent):
     def __init__(self) -> None:
         super().__init__(
-            instructions=INSTRUCTIONS.format(name=ASSISTANT_NAME),
+            instructions=INSTRUCTIONS,
             # Lets the agent hang up after saying goodbye, but not during the greeting
             tools=[EndCallTool(ignore_on_enter=True)],
         )
@@ -118,29 +84,12 @@ class Assistant(Agent):
         return f"It's {hour}:{now:%M} {meridiem} on {now:%A, %B} {now.day} in {timezone}."
 
 
-def llm_gateway(model: str = LLM_MODEL) -> openai.LLM:
-    """An LLM served by AssemblyAI's LLM Gateway, through its OpenAI-compatible API."""
-    api_key = os.getenv("ASSEMBLYAI_API_KEY")
-    if not api_key:
-        raise ValueError("Set ASSEMBLYAI_API_KEY in .env.local or the environment")
-    return openai.LLM(model=model, base_url=LLM_GATEWAY_URL, api_key=api_key)
-
-
 server = AgentServer()
-
-
-def prewarm(proc: JobProcess) -> None:
-    proc.userdata["vad"] = silero.VAD.load(activation_threshold=VAD_THRESHOLD)
-
-
-server.setup_fnc = prewarm
 
 
 @server.rtc_session(agent_name=AGENT_NAME)
 async def entrypoint(ctx: JobContext) -> None:
-    ctx.log_context_fields = {"room": ctx.room.name}
-
-    tts = assemblyai.TTS(voice=TTS_VOICE)
+    tts = assemblyai.TTS(voice=TTS_VOICE, model=TTS_MODEL)
     # Open the TTS connection now, so the greeting doesn't wait on the handshake
     tts.prewarm()
 
@@ -148,17 +97,22 @@ async def entrypoint(ctx: JobContext) -> None:
         stt=assemblyai.STT(
             model="assemblyai-stt-3-7-realtime-agent",
             mode=STT_MODE,
-            vad_threshold=VAD_THRESHOLD,
-            keyterms_prompt=STT_KEYTERMS,
             # More building blocks, off by default. Each skill says when to use it.
+            # keyterms_prompt=["..."],      # names and jargon: skills/keyterms-and-prompt
             # voice_focus="near-field",     # background noise: skills/voice-focus
             # prompt="...",                 # what calls are about: skills/keyterms-and-prompt
             # language_codes=["en", "es"],  # expected languages: skills/languages
             # domain="medical-v1",          # medical vocabulary: skills/medical-mode
         ),
-        llm=llm_gateway(),
+        # The LLM Gateway is OpenAI-compatible, so it uses LiveKit's OpenAI plugin
+        llm=openai.LLM(
+            model=LLM_MODEL,
+            base_url=LLM_GATEWAY_URL,
+            api_key=os.environ["ASSEMBLYAI_API_KEY"],
+        ),
         tts=tts,
-        vad=ctx.proc.userdata["vad"],
+        # No local VAD: the STT's own speech detection handles interruptions
+        vad=None,
         turn_handling=TurnHandlingOptions(
             # STT 3.7 Realtime Agent decides when the user has finished speaking...
             turn_detection="stt",
@@ -168,15 +122,9 @@ async def entrypoint(ctx: JobContext) -> None:
             interruption={"resume_false_interruption": True},
         ),
         tts_text_transforms=["filter_emoji", "filter_markdown"],
-        # When the user interrupts, keep only the words they heard in the chat history,
-        # using the TTS's word timings
+        # When the user interrupts, keep only the words they heard in the chat history
         use_tts_aligned_transcript=True,
     )
-
-    async def log_usage() -> None:
-        logger.info("usage: %s", session.usage)
-
-    ctx.add_shutdown_callback(log_usage)
 
     await session.start(agent=Assistant(), room=ctx.room)
 

@@ -14,8 +14,9 @@ from collections.abc import AsyncIterator
 
 import pytest
 from livekit.agents import AgentSession, llm
+from livekit.plugins import openai
 
-from agent import Assistant, llm_gateway
+from agent import LLM_GATEWAY_URL, LLM_MODEL, Assistant
 
 pytestmark = pytest.mark.skipif(
     not os.getenv("ASSEMBLYAI_API_KEY"), reason="needs ASSEMBLYAI_API_KEY for the LLM Gateway"
@@ -25,16 +26,22 @@ pytestmark = pytest.mark.skipif(
 JUDGE_MODEL = "claude-sonnet-4-6"
 
 
+def gateway_llm(model: str) -> openai.LLM:
+    return openai.LLM(
+        model=model, base_url=LLM_GATEWAY_URL, api_key=os.environ["ASSEMBLYAI_API_KEY"]
+    )
+
+
 @pytest.fixture
 async def session() -> AsyncIterator[AgentSession]:
-    async with llm_gateway() as agent_llm, AgentSession(llm=agent_llm) as session:
+    async with gateway_llm(LLM_MODEL) as agent_llm, AgentSession(llm=agent_llm) as session:
         await session.start(Assistant())
         yield session
 
 
 @pytest.fixture
 async def judge() -> AsyncIterator[llm.LLM]:
-    async with llm_gateway(JUDGE_MODEL) as judge:
+    async with gateway_llm(JUDGE_MODEL) as judge:
         yield judge
 
 
