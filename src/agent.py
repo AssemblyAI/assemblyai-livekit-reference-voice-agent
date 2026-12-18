@@ -27,11 +27,11 @@ load_dotenv(Path(__file__).parents[1] / ".env.local")
 AGENT_NAME = "assistant"  # how frontends and phone numbers find the agent
 
 TTS_VOICE = "aai-montgomery"  # skills/tts-voice
-TTS_MODEL = "assemblyai-tts-1-1"  # the plugin defaults to the older assemblyai-tts-1
+TTS_MODEL = "assemblyai-tts-1-1"  
 
 STT_MODE = "balanced"  # min_latency, balanced or max_accuracy: skills/turn-detection
 
-LLM_MODEL = "gemma-4-31b"  # skills/llm-model
+LLM_MODEL = "assemblyai-gemma-4-31b"  # skills/llm-model
 LLM_GATEWAY_URL = "https://llm-gateway.assemblyai.com/v1"
 
 GREETING = "Hi, I'm Montgomery. How can I help?"
